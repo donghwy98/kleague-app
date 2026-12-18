@@ -1,0 +1,39 @@
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  application:
+    name: kleague-app
+  datasource:
+    url: jdbc:mysql://localhost:3307/kleague?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: kleague
+    password: kleague
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update   # 1개월차 학습용. 운영에서는 Flyway 같은 마이그레이션 도구로 바꾸세요.
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+    show-sql: false
+
+api-football:
+  base-url: https://v3.football.api-sports.io
+  api-key: ${API_FOOTBALL_KEY:}   # 환경 변수로 넣으세요 (README 참고)
+  league-id: 292                  # K리그1. 가입 후 /leagues?country=South-Korea 로 꼭 확인하세요.
+  season: 2024
+  timezone: Asia/Seoul
+
+sync:
+  enabled: true
+  cron: "0 0 5 * * *"             # 매일 새벽 5시(한국 시간)
+  daily-request-limit: 100        # 무료 플랜 하루 요청 한도
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.kleague: INFO

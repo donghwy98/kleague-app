@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:kleague;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+api-football:
+  base-url: http://localhost:0
+  api-key: test-key
+  league-id: 292
+  season: 2026
+  timezone: Asia/Seoul
+
+sync:
+  enabled: false        # 테스트 중에는 스케줄러를 끄고, 서비스 메서드를 직접 호출해요.
+  cron: "0 0 5 * * *"
+  daily-request-limit: 100
