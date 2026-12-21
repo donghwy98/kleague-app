@@ -12,14 +12,16 @@ import com.kleague.domain.SyncType;
 import com.kleague.repository.SyncLogRepository;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 /**
  * 개발 중에 새벽 5시까지 기다리지 않고 바로 동기화해 보기 위한 API.
- * 나중에 로그인 기능을 만들면 관리자만 호출할 수 있게 막아야 해요.
+ * 2개월차부터 ADMIN 권한이 있어야 호출할 수 있어요. (SecurityConfig 참고)
  */
 @Tag(name = "관리자 - 동기화")
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/admin/sync")
 @RequiredArgsConstructor

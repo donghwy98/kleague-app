@@ -19,3 +19,11 @@ sync:
   enabled: false        # 테스트 중에는 스케줄러를 끄고, 서비스 메서드를 직접 호출해요.
   cron: "0 0 5 * * *"
   daily-request-limit: 100
+
+jwt:
+  secret: test-secret-key-for-junit-0123456789-abcdefghijklmnop
+  expiration-minutes: 60
+
+app:
+  admin-emails:
+    - admin@test.com

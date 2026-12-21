@@ -30,6 +30,15 @@ sync:
   cron: "0 0 5 * * *"             # 매일 새벽 5시(한국 시간)
   daily-request-limit: 100        # 무료 플랜 하루 요청 한도
 
+jwt:
+  # 32자 이상. 운영에서는 반드시 환경 변수 JWT_SECRET으로 바꾸세요.
+  secret: ${JWT_SECRET:local-development-secret-key-change-me-0123456789}
+  expiration-minutes: 120
+
+app:
+  # 여기 있는 이메일로 가입하면 관리자(ADMIN)가 돼요. 본인 이메일은 application-local.yml에 넣으세요.
+  admin-emails: []
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

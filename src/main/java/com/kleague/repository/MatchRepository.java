@@ -3,6 +3,7 @@ package com.kleague.repository;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -33,4 +34,12 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
             order by m.kickoffAt
             """)
     List<Match> findTeamMatches(@Param("teamId") Long teamId, @Param("season") Integer season);
+
+    @Query("""
+            select m from Match m
+            join fetch m.homeTeam
+            join fetch m.awayTeam
+            where m.id = :matchId
+            """)
+    Optional<Match> findByIdWithTeams(@Param("matchId") Long matchId);
 }

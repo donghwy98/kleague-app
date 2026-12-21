@@ -5,10 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.kleague.api.dto.MatchDto;
 
@@ -31,5 +28,11 @@ public class MatchController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         LocalDate target = date != null ? date : LocalDate.now(clock);
         return matchService.getMatchesByDate(target);
+    }
+
+    @Operation(summary = "경기 상세")
+    @GetMapping("/{matchId}")
+    public MatchDto getMatch(@PathVariable Long matchId) {
+        return matchService.getMatch(matchId);
     }
 }

@@ -11,6 +11,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -23,6 +24,7 @@ import com.kleague.domain.MatchStatus;
 
 /** 컨트롤러만 띄워서 요청 파라미터 처리와 JSON 응답 형태를 확인하는 테스트 */
 @WebMvcTest(MatchController.class)
+@AutoConfigureMockMvc(addFilters = false)
 @Import(AppConfig.class)
 class MatchControllerTest {
 
