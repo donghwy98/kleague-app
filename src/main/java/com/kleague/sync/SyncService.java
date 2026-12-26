@@ -14,6 +14,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
+import com.kleague.api.PredictionService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -62,6 +63,7 @@ public class SyncService {
     private final SyncProperties syncProperties;
     private final TransactionTemplate transactionTemplate;
     private final Clock clock;
+    private final PredictionService predictionService;
 
     /** 팀 → 순위 → 경기 순서로 전체 동기화 (API 요청 3회) */
     public List<SyncLog> syncAll() {
@@ -88,7 +90,10 @@ public class SyncService {
         int season = apiFootballProperties.season();
         return run(SyncType.MATCHES, () -> {
             List<FixtureResponse> items = apiFootballClient.fetchFixtures(season);
-            return transactionTemplate.execute(status -> saveMatches(items, season));
+            Integer saved = transactionTemplate.execute(status -> saveMatches(items, season));
+            int scored = predictionService.scoreFinishedMatches();
+            log.info("[MATCHES] 예측 채점 {}건", scored);
+            return saved;
         });
     }
 
