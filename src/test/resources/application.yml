@@ -7,6 +7,8 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: create-drop
+  cache:
+    type: simple
 
 api-football:
   base-url: http://localhost:0

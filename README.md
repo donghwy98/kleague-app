@@ -24,7 +24,7 @@ API-Football에서 K리그 데이터를 받아 MySQL에 저장하고, 조회 API
 **MySQL 띄우기** (프로젝트 폴더 터미널에서)
 
 ```bash
-docker compose up -d
+ compose up -d
 ```
 
 **API 키 넣기**

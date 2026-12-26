@@ -15,6 +15,9 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import com.kleague.api.PredictionService;
+import com.kleague.config.CacheConfig;
+import org.springframework.cache.Cache;
+import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -64,6 +67,7 @@ public class SyncService {
     private final TransactionTemplate transactionTemplate;
     private final Clock clock;
     private final PredictionService predictionService;
+    private final CacheManager cacheManager;
 
     /** 팀 → 순위 → 경기 순서로 전체 동기화 (API 요청 3회) */
     public List<SyncLog> syncAll() {
@@ -82,7 +86,11 @@ public class SyncService {
         int season = apiFootballProperties.season();
         return run(SyncType.TEAMS, () -> {
             List<TeamResponse> items = apiFootballClient.fetchTeams(season);
-            return transactionTemplate.execute(status -> saveTeams(items));
+            Integer saved = transactionTemplate.execute(status -> saveTeams(items));
+            // 팀 이름·로고는 순위표와 경기 목록에도 들어 있어서 둘 다 비워요
+            clearCache(CacheConfig.STANDINGS);
+            clearCache(CacheConfig.MATCHES_BY_DATE);
+            return saved;
         });
     }
 
@@ -91,6 +99,7 @@ public class SyncService {
         return run(SyncType.MATCHES, () -> {
             List<FixtureResponse> items = apiFootballClient.fetchFixtures(season);
             Integer saved = transactionTemplate.execute(status -> saveMatches(items, season));
+            clearCache(CacheConfig.MATCHES_BY_DATE);
             int scored = predictionService.scoreFinishedMatches();
             log.info("[MATCHES] 예측 채점 {}건", scored);
             return saved;
@@ -101,7 +110,9 @@ public class SyncService {
         int season = apiFootballProperties.season();
         return run(SyncType.STANDINGS, () -> {
             List<StandingsResponse> items = apiFootballClient.fetchStandings(season);
-            return transactionTemplate.execute(status -> saveStandings(items, season));
+            Integer saved = transactionTemplate.execute(status -> saveStandings(items, season));
+            clearCache(CacheConfig.STANDINGS);
+            return saved;
         });
     }
 
@@ -266,5 +277,12 @@ public class SyncService {
 
     private static String key(String groupName, Long teamExternalId) {
         return groupName + "#" + teamExternalId;
+    }
+
+    private void clearCache(String cacheName) {
+        Cache cache = cacheManager.getCache(cacheName);
+        if (cache != null) {
+            cache.clear();
+        }
     }
 }

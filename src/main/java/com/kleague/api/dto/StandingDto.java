@@ -2,6 +2,8 @@ package com.kleague.api.dto;
 
 import com.kleague.domain.Standing;
 
+import java.io.Serializable;
+
 public record StandingDto(
         String groupName,
         int rank,
@@ -15,7 +17,7 @@ public record StandingDto(
         int goalDifference,
         int points,
         String form
-) {
+) implements Serializable {
     public static StandingDto from(Standing s) {
         return new StandingDto(s.getGroupName(), s.getRanking(), TeamSummary.from(s.getTeam()),
                 s.getPlayed(), s.getWin(), s.getDraw(), s.getLose(),

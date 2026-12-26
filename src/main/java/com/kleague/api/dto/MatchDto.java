@@ -1,5 +1,6 @@
 package com.kleague.api.dto;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import com.kleague.domain.Match;
@@ -16,7 +17,7 @@ public record MatchDto(
         Integer homeScore,
         Integer awayScore,
         String stadium
-) {
+) implements Serializable {
     public static MatchDto from(Match match) {
         return new MatchDto(match.getId(), match.getSeason(), match.getRound(), match.getKickoffAt(),
                 match.getStatus(), TeamSummary.from(match.getHomeTeam()), TeamSummary.from(match.getAwayTeam()),
