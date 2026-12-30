@@ -45,7 +45,7 @@ public interface PredictionRepository extends JpaRepository<Prediction, Long> {
             join p.match m
             where m.season = :season and p.points is not null
             group by u.id, u.nickname
-            order by sum(p.points) desc, count(p) asc
+            order by totalPoints desc, predictionCount asc
             """)
-    List<RankingRow> findRanking(@Param("season") Integer season, Pageable pageable);
+    List<RankingRow> findRanking(@Param("season") Integer season);
 }

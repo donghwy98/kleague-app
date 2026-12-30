@@ -2,14 +2,11 @@ package com.kleague.api;
 
 import java.util.List;
 
+import com.kleague.api.dto.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
-import com.kleague.api.dto.PageResponse;
-import com.kleague.api.dto.PredictionRequest;
-import com.kleague.api.dto.PredictionResponse;
-import com.kleague.api.dto.RankingResponse;
 import com.kleague.config.ApiFootballProperties;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -53,5 +50,19 @@ public class PredictionController {
     @PostMapping("/admin/predictions/score")
     public int score() {
         return predictionService.scoreFinishedMatches();
+    }
+
+    @Operation(summary = "내 예측 랭킹 (등수와 점수)")
+    @GetMapping("/predictions/ranking/me")
+    public MyRankingResponse myRanking(@AuthenticationPrincipal Jwt jwt,
+                                       @RequestParam(required = false) Integer season) {
+        int targetSeason = season != null ? season : apiFootballProperties.season();
+        return predictionService.getMyRanking(Long.valueOf(jwt.getSubject()), targetSeason);
+    }
+
+    @Operation(summary = "[관리자] Redis 랭킹을 DB 기준으로 다시 만들기")
+    @PostMapping("/admin/predictions/ranking/rebuild")
+    public int rebuildRanking(@RequestParam(required = false) Integer season) {
+        return predictionService.rebuildRanking(season != null ? season : apiFootballProperties.season());
     }
 }

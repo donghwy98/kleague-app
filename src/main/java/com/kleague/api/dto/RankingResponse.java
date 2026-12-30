@@ -4,7 +4,6 @@ public record RankingResponse(
         int rank,
         Long userId,
         String nickname,
-        long totalPoints,
-        long predictionCount
+        long totalPoints
 ) {
 }
